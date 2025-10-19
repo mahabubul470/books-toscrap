@@ -1,0 +1,49 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install system dependencies for Scrapy, Celery, and Poetry
+RUN apt-get update && apt-get install -y \
+    gcc \
+    g++ \
+    libxml2-dev \
+    libxslt1-dev \
+    zlib1g-dev \
+    curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && curl -sSL https://install.python-poetry.org | python3 - \
+    && ln -s /root/.local/bin/poetry /usr/local/bin/poetry
+
+# Configure Poetry
+ENV POETRY_NO_INTERACTION=1 \
+    POETRY_VIRTUALENVS_IN_PROJECT=0 \
+    POETRY_VIRTUALENVS_CREATE=0 \
+    POETRY_CACHE_DIR=/tmp/poetry_cache \
+    PYTHONPATH=/app
+
+# Copy dependency files and README
+COPY pyproject.toml poetry.lock* README.md ./
+
+# Copy all source code (needed for packages in pyproject.toml)
+COPY api ./api
+COPY crawler ./crawler
+COPY models ./models
+COPY scheduler ./scheduler
+COPY database ./database
+COPY core ./core
+COPY utils ./utils
+COPY scripts ./scripts
+COPY __init__.py .
+COPY scrapy.cfg .
+
+# Install dependencies (including the project)
+RUN poetry install --only main && rm -rf $POETRY_CACHE_DIR
+
+# Copy remaining application code
+COPY . .
+
+# Create directories
+RUN mkdir -p /app/logs /app/data
+
+# Default command (can be overridden in docker-compose)
+CMD ["celery", "-A", "scheduler.celery_app", "worker", "--loglevel=info"]

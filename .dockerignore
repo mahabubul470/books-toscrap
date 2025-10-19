@@ -1,0 +1,276 @@
+# ============================================
+# Version Control
+# ============================================
+.git
+.gitignore
+.gitattributes
+
+# ============================================
+# Python
+# ============================================
+
+# Byte-compiled / optimized files
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.py[cod]
+*$py.class
+.Python
+
+# Virtual environments
+env
+venv
+.venv
+ENV
+env.bak
+venv.bak
+virtualenv
+
+# Distribution / packaging
+dist
+build
+*.egg-info
+.eggs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ============================================
+# Testing & Coverage
+# ============================================
+.tox
+.coverage
+.coverage.*
+htmlcov
+.pytest_cache
+.pytest-cache
+.hypothesis
+nosetests.xml
+coverage.xml
+*.cover
+test-results
+junit
+
+# ============================================
+# IDEs & Editors
+# ============================================
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.vscode-test
+*.sublime-project
+*.sublime-workspace
+*.iml
+
+# ============================================
+# Operating Systems
+# ============================================
+.DS_Store
+Thumbs.db
+.AppleDouble
+.LSOverride
+._*
+
+# ============================================
+# Documentation & Markdown (except README)
+# ============================================
+docs
+*.md
+!README.md
+
+# Specific markdown files to exclude
+SETUP_SUMMARY.md
+MODULE_TEST_REPORT.md
+PROJECT_STATUS.md
+QUICKSTART.md
+IMPLEMENTATION_COMPLETE.md
+TEST_COVERAGE_COMPLETE.md
+
+# ============================================
+# Tests
+# ============================================
+tests
+test
+*.test.py
+test_*.py
+*_test.py
+
+# Test fixtures (except if needed)
+tests/fixtures
+fixtures
+
+# ============================================
+# Logs & Data
+# ============================================
+logs
+*.log
+*.log.*
+data
+*.csv
+*.json
+*.db
+*.sqlite
+*.sqlite3
+
+# ============================================
+# Celery & Task Queue
+# ============================================
+celerybeat-schedule
+celerybeat-schedule.*
+celerybeat.pid
+*.pid
+
+# ============================================
+# Docker
+# ============================================
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+docker
+.docker
+
+# Docker volumes
+docker-volumes
+
+# ============================================
+# CI/CD
+# ============================================
+.github
+.gitlab-ci.yml
+.travis.yml
+.circleci
+Jenkinsfile
+
+# ============================================
+# Type Checkers
+# ============================================
+.mypy_cache
+.dmypy.json
+dmypy.json
+.pyre
+.pytype
+.ruff_cache
+
+# ============================================
+# Build Tools
+# ============================================
+Makefile
+makefile
+*.mk
+
+# ============================================
+# Dependency Management (Keep lock files for reproducibility)
+# ============================================
+# Keep poetry.lock but exclude other lock files
+Pipfile.lock
+package-lock.json
+yarn.lock
+
+# ============================================
+# Environment Files
+# ============================================
+.env
+.env.*
+!.env.example
+*.env
+
+# ============================================
+# Temporary Files
+# ============================================
+tmp
+temp
+.tmp
+*.tmp
+*.bak
+*.backup
+backup
+
+# ============================================
+# Development Scripts
+# ============================================
+scripts/dev
+scripts/development
+run_tests.sh
+setup.sh
+install.sh
+
+# ============================================
+# Project Specific
+# ============================================
+
+# Scrapy
+.scrapy
+
+# Local development files
+local
+*.local
+
+# Jupyter notebooks
+*.ipynb
+.ipynb_checkpoints
+
+# Configuration examples
+*.example
+*.sample
+
+# Editor configs (keep in source)
+# .editorconfig - keep this
+
+# Linting configs (keep if needed for consistency)
+# .pylintrc - might keep
+# .flake8 - might keep
+# pyproject.toml - keep for poetry
+
+# ============================================
+# Media & Assets (usually not needed in container)
+# ============================================
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.svg
+*.ico
+*.mp4
+*.mp3
+
+# ============================================
+# Archives
+# ============================================
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# ============================================
+# Miscellaneous
+# ============================================
+
+# Rope project settings
+.ropeproject
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# MacOS metadata
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+
+# Windows metadata
+desktop.ini
+$RECYCLE.BIN
+
+# Node.js (if any)
+node_modules
+
+# Coverage badges
+coverage-badge.svg
+
+# Postman collections (might want to keep)
+!postman_collection.json

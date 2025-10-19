@@ -1,0 +1,53 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install system dependencies and Poetry
+RUN apt-get update && apt-get install -y \
+    gcc \
+    g++ \
+    curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && curl -sSL https://install.python-poetry.org | python3 - \
+    && ln -s /root/.local/bin/poetry /usr/local/bin/poetry
+
+# Configure Poetry
+ENV POETRY_NO_INTERACTION=1 \
+    POETRY_VIRTUALENVS_IN_PROJECT=0 \
+    POETRY_VIRTUALENVS_CREATE=0 \
+    POETRY_CACHE_DIR=/tmp/poetry_cache \
+    PYTHONPATH=/app
+
+# Copy dependency files and README
+COPY pyproject.toml poetry.lock* README.md ./
+
+# Copy all source code (needed for packages in pyproject.toml)
+COPY api ./api
+COPY crawler ./crawler
+COPY models ./models
+COPY scheduler ./scheduler
+COPY database ./database
+COPY core ./core
+COPY utils ./utils
+COPY scripts ./scripts
+COPY __init__.py .
+COPY scrapy.cfg .
+
+# Install dependencies
+RUN poetry install --only main && rm -rf $POETRY_CACHE_DIR
+
+# Copy remaining application code
+COPY . .
+
+# Create logs directory
+RUN mkdir -p /app/logs
+
+# Expose port
+EXPOSE 8000
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" || exit 1
+
+# Run application
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
